@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f8e8ef">
+<title>10月3日 · 小小邀请</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+  background:linear-gradient(145deg,#fff6f9,#f5eaf4);
+  color:#553d48;
+}
+.page{width:100%;height:100%;display:none;align-items:center;justify-content:center;padding:24px}
+.page.active{display:flex}
+.card{
+  width:min(100%,390px);padding:34px 24px 28px;text-align:center;
+  background:rgba(255,255,255,.94);border-radius:24px;
+  box-shadow:0 18px 55px rgba(128,75,102,.15);
+  animation:show .35s ease both;
+}
+@keyframes show{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.icon{font-size:58px;margin-bottom:12px}
+h1{font-size:27px;line-height:1.45;margin:0 0 9px;font-weight:800}
+.sub{font-size:13px;color:#9b858e;margin-bottom:25px}
+.buttons{display:flex;gap:12px;justify-content:center}
+button{
+  border:0;font:inherit;touch-action:manipulation;cursor:pointer;
+  min-height:48px;border-radius:999px;padding:0 25px;
+}
+.primary{background:#eb4d91;color:#fff;font-weight:800;box-shadow:0 9px 20px rgba(235,77,145,.24)}
+.secondary{background:#eee9ed;color:#76636b}
+button:active{transform:scale(.96)}
+.datebox{
+  margin:0 auto 20px;padding:16px;border:1px solid #eadce2;border-radius:14px;
+  background:#fff8fb;font-size:23px;font-weight:800;color:#e34889
+}
+.foods{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.food{
+  border:1px solid #eadfe4;border-radius:14px;background:#fff;
+  min-height:78px;color:#624b55
+}
+.food .e{display:block;font-size:27px;margin-bottom:4px}
+.food.selected{border-color:#e95795;background:#fff0f6}
+.result{min-height:28px;margin-top:18px;font-weight:800;color:#df3e83}
+.small{font-size:11px;color:#a5929a;margin-top:10px}
+.heart{font-size:74px;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+</style>
+</head>
+<body>
+
+<section class="page active" id="p1">
+ <div class="card">
+  <div class="icon">🌸</div>
+  <h1>要不要跟我<br>去约会？</h1>
+  <div class="sub">有一个小小的邀请想给你 💗</div>
+  <div class="buttons">
+   <button class="secondary" id="noBtn">不要 🙈</button>
+   <button class="primary" id="yesBtn">好呀 ❤️</button>
+  </div>
+  <div class="small" id="noText"></div>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <div class="card">
+  <div class="icon">📅</div>
+  <h1>那就约好了！</h1>
+  <div class="sub">我们的日期</div>
+  <div class="datebox">2026年 10月 3日</div>
+  <button class="primary" id="nextBtn">下一步 ❤️</button>
+ </div>
+</section>
+
+<section class="page" id="p3">
+ <div class="card">
+  <div class="icon">🍴</div>
+  <h1>想吃什么？</h1>
+  <div class="sub">选一个你最想吃的</div>
+  <div class="foods">
+   <button class="food" data-food="火锅"><span class="e">🍲</span>火锅</button>
+   <button class="food" data-food="寿司"><span class="e">🍣</span>寿司</button>
+   <button class="food" data-food="烧肉"><span class="e">🥩</span>烧肉</button>
+   <button class="food" data-food="拉面"><span class="e">🍜</span>拉面</button>
+  </div>
+  <div class="result" id="result"></div>
+  <button class="primary" id="finishBtn" style="display:none;margin-top:12px">确定 ❤️</button>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="card">
+  <div class="heart">💗</div>
+  <h1>10月3日<br>不见不散</h1>
+  <div class="sub">这一天，留给我们。</div>
+ </div>
+</section>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function go(n){
+  pages.forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+document.getElementById('yesBtn').addEventListener('click',()=>go(1));
+document.getElementById('noBtn').addEventListener('click',()=>{
+  document.getElementById('noText').textContent='再想一下嘛 🥺';
+});
+document.getElementById('nextBtn').addEventListener('click',()=>go(2));
+
+document.querySelectorAll('.food').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+   document.querySelectorAll('.food').forEach(x=>x.classList.remove('selected'));
+   btn.classList.add('selected');
+   document.getElementById('result').textContent='好，就吃 '+btn.dataset.food+'！ ❤️';
+   document.getElementById('finishBtn').style.display='inline-block';
+ });
+});
+document.getElementById('finishBtn').addEventListener('click',()=>go(3));
+</script>
+</body>
+</html>
